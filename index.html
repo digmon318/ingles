@@ -1,74 +1,592 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>High Error Rate in Software Documentation</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>High Error Rate in Software Documentation</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f6f9;
+color:#333;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(10px);
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.logo{
+color:white;
+font-size:1.3rem;
+font-weight:bold;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00bfff;
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=1600');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
+}
+
+.hero-content{
+animation:fadeUp 1.5s ease;
+}
+
+.hero h1{
+font-size:3.5rem;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:1.3rem;
+max-width:700px;
+margin:auto;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:15px 30px;
+background:#00bfff;
+color:white;
+text-decoration:none;
+border-radius:50px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+}
+
+/* SECTION */
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:80px 0;
+}
+
+.card{
+background:white;
+padding:30px;
+margin-bottom:25px;
+border-radius:20px;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+transition:.4s;
+animation:fadeUp 1s ease;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h2{
+color:#0077ff;
+margin-bottom:15px;
+}
+
+li{
+margin-bottom:10px;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:40px;
+}
+
+.stat{
+background:white;
+padding:25px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+}
+
+.stat i{
+font-size:40px;
+color:#0077ff;
+margin-bottom:15px;
+}
+
+.stat h3{
+font-size:2rem;
+}
+
+/* PROGRESS */
+
+.progress-box{
+margin:20px 0;
+}
+
+.progress{
+background:#ddd;
+height:25px;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+background:linear-gradient(90deg,#0077ff,#00d4ff);
+width:85%;
+text-align:center;
+color:white;
+font-weight:bold;
+}
+
+/* DIAGRAM */
+
+.diagram{
+text-align:center;
+background:#eef6ff;
+padding:30px;
+border-radius:15px;
+font-size:1.2rem;
+line-height:2;
+}
+
+/* AUDIO */
+
+audio{
+width:100%;
+margin-top:15px;
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+/* BUTTON TOP */
+
+.top-btn{
+position:fixed;
+bottom:25px;
+right:25px;
+background:#0077ff;
+color:white;
+width:50px;
+height:50px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+text-decoration:none;
+font-size:20px;
+box-shadow:0 5px 15px rgba(0,0,0,.3);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* DARK MODE */
+
+@media (prefers-color-scheme: dark){
+
+body{
+background:#121212;
+color:#f5f5f5;
+}
+
+.card,
+.stat{
+background:#1f1f1f;
+}
+
+.diagram{
+background:#222;
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:2.2rem;
+}
+
+nav{
+flex-direction:column;
+gap:10px;
+}
+
+nav ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+}
+
+@media (max-width: 992px){
+
+    .hero h1{
+        font-size: 2.8rem;
+    }
+
+    .hero p{
+        font-size: 1.1rem;
+    }
+
+    .container{
+        width:95%;
+    }
+
+    .stats{
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+/* Celulares */
+@media (max-width: 768px){
+
+    nav{
+        flex-direction:column;
+        padding:15px;
+    }
+
+    nav ul{
+        margin-top:10px;
+        gap:15px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero{
+        padding:20px;
+        height:auto;
+        min-height:100vh;
+    }
+
+    .hero h1{
+        font-size:2rem;
+        line-height:1.2;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    .btn{
+        width:100%;
+        max-width:250px;
+        text-align:center;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        padding:20px;
+    }
+
+    .card h2{
+        font-size:1.4rem;
+    }
+
+    .diagram{
+        font-size:1rem;
+    }
+
+    .top-btn{
+        width:45px;
+        height:45px;
+        font-size:18px;
+    }
+
+}
+
+
+@media (max-width: 480px){
+
+    .hero h1{
+        font-size:1.6rem;
+    }
+
+    .hero p{
+        font-size:.95rem;
+    }
+
+    .logo{
+        font-size:1rem;
+        text-align:center;
+    }
+
+    nav ul{
+        gap:10px;
+    }
+
+    nav ul li a{
+        font-size:14px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    .stat h3{
+        font-size:1.5rem;
+    }
+
+    .stat p{
+        font-size:.9rem;
+    }
+
+    footer h3{
+        font-size:1rem;
+    }
+
+    footer p{
+        font-size:.85rem;
+    }
+
+}
+
+</style>
 </head>
+
 <body>
 
-    <h1>High Error Rate in Software Documentation</h1>
+<nav>
+<div class="logo">
+<i class="fas fa-book"></i>
+ Documentation Project
+</div>
 
-    <h2>Context (Social or Workplace)</h2>
-    <p>
-        In software development companies, documentation is used to explain how systems,
-        applications, and processes work. When documentation contains many errors,
-        developers, testers, and users may have difficulty understanding the software.
-    </p>
+<ul>
+<li><a href="#context">Context</a></li>
+<li><a href="#affected">Affected</a></li>
+<li><a href="#solutions">Solutions</a></li>
+<li><a href="#audio">Audio</a></li>
+</ul>
+</nav>
 
-    <h2>Who is Affected</h2>
-    <ul>
-        <li>Software developers</li>
-        <li>Testers (QA)</li>
-        <li>Technical writers</li>
-        <li>Project managers</li>
-        <li>End users and clients</li>
-    </ul>
+<section class="hero">
+<div class="hero-content">
 
-    <h2>Why the Problem Matters</h2>
-    <ul>
-        <li>Causes misunderstandings and confusion.</li>
-        <li>Increases development and maintenance time.</li>
-        <li>Leads to software implementation mistakes.</li>
-        <li>Reduces productivity and collaboration.</li>
-        <li>Decreases customer satisfaction.</li>
-    </ul>
+<h1>High Error Rate in Software Documentation</h1>
 
-    <h2>Proposed Solutions</h2>
-    <ol>
-        <li>
-            <strong>Implement Documentation Reviews:</strong>
-            Review documentation before publication to identify errors.
-        </li>
-        <li>
-            <strong>Use Documentation Standards:</strong>
-            Create templates and guidelines for consistency and accuracy.
-        </li>
-        <li>
-            <strong>Provide Training for Technical Writers:</strong>
-            Train employees in technical writing best practices.
-        </li>
-        <li>
-            <strong>Use Automated Documentation Tools:</strong>
-            Use tools to check grammar, spelling, and formatting.
-        </li>
-    </ol>
+<p>
+Documentation errors can affect productivity,
+communication and customer satisfaction.
+</p>
 
-    <h2>Diagram</h2>
-    <pre>
+<a href="#context" class="btn">
+Explore Project
+</a>
+
+</div>
+</section>
+
+<div class="container">
+
+<div class="stats">
+
+<div class="stat">
+<i class="fas fa-users"></i>
+<h3>5+</h3>
+<p>Groups Affected</p>
+</div>
+
+<div class="stat">
+<i class="fas fa-exclamation-triangle"></i>
+<h3>85%</h3>
+<p>Communication Issues</p>
+</div>
+
+<div class="stat">
+<i class="fas fa-clock"></i>
+<h3>30%</h3>
+<p>More Development Time</p>
+</div>
+
+<div class="stat">
+<i class="fas fa-smile"></i>
+<h3>100%</h3>
+<p>Goal: Satisfaction</p>
+</div>
+
+</div>
+
+<div class="card" id="context">
+<h2><i class="fas fa-globe"></i> Context</h2>
+
+<p>
+In software development companies, documentation is used to explain systems,
+applications and processes. Errors in documentation create confusion and
+reduce team efficiency.
+</p>
+</div>
+
+<div class="card" id="affected">
+<h2><i class="fas fa-users"></i> Who is Affected?</h2>
+
+<ul>
+<li>Software Developers</li>
+<li>QA Testers</li>
+<li>Technical Writers</li>
+<li>Project Managers</li>
+<li>End Users and Clients</li>
+</ul>
+</div>
+
+<div class="card">
+<h2><i class="fas fa-chart-line"></i> Why the Problem Matters</h2>
+
+<ul>
+<li>Causes misunderstandings.</li>
+<li>Increases development time.</li>
+<li>Creates implementation errors.</li>
+<li>Reduces productivity.</li>
+<li>Lowers customer satisfaction.</li>
+</ul>
+
+<div class="progress-box">
+<h3>Error Impact Level</h3>
+
+<div class="progress">
+<div class="progress-bar">
+85%
+</div>
+</div>
+
+</div>
+
+</div>
+
+<div class="card" id="solutions">
+
+<h2><i class="fas fa-lightbulb"></i> Proposed Solutions</h2>
+
+<ol>
+<li>Implement Documentation Reviews.</li>
+<li>Use Documentation Standards.</li>
+<li>Provide Training for Technical Writers.</li>
+<li>Use Automated Documentation Tools.</li>
+</ol>
+
+</div>
+
+<div class="card">
+
+<h2><i class="fas fa-sitemap"></i> Impact Diagram</h2>
+
+<div class="diagram">
+
 Documentation Errors
-         ↓
- Misunderstandings
-         ↓
- Development Delays
-         ↓
- Lower Productivity
-         ↓
- Customer Dissatisfaction
-    </pre>
+<br>⬇<br>
 
-    <audio src="audio.mp4" controls></audio>
+Misunderstandings
+<br>⬇<br>
 
+Development Delays
+<br>⬇<br>
+
+Lower Productivity
+<br>⬇<br>
+
+Customer Dissatisfaction
+
+</div>
+
+</div>
+
+<div class="card" id="audio">
+
+<h2><i class="fas fa-music"></i> Audio Presentation</h2>
+
+<audio controls>
+<source src="audio.mp4" type="audio/mp4">
+</audio>
+
+</div>
+
+</div>
+
+<footer>
+
+<h3>Software Documentation Project</h3>
+
+<p>
+Created for Academic Presentation • SENA 2026
+</p>
+
+</footer>
+
+<a href="#" class="top-btn">
+<i class="fas fa-arrow-up"></i>
+</a>
 
 </body>
 </html>
